@@ -1,23 +1,21 @@
 import streamlit as st
 import ui
 
+st.title('Big Bro')
 
 # Initialize an empty list to store courses
 if 'courses' not in st.session_state:
     st.session_state['courses'] = []
-
 if 'text' not in st.session_state:
     st.session_state['text'] = ''
-
 if 'page' not in st.session_state:
     st.session_state['page'] = 'home'  # Set the default page to 'home'
-
 if 'selected_course' not in st.session_state:
     st.session_state['selected_course'] = ''  # Store the selected course for the chat page
 
 # Reset the text field
 def clear_text():
-    st.session_state['text'] = '' 
+    st.session_state['text'] = "" 
 
 # Main Page - Course Input and Display
 if st.session_state['page'] == 'home':
@@ -37,6 +35,7 @@ if st.session_state['page'] == 'home':
             })
             st.success(f"Added {course_name}")
             clear_text()
+            st.rerun()
         else:
             st.error("Please fill in all fields.")
 
